@@ -13,7 +13,7 @@
 | 设备       | OnePlus 6 (enchilada) / OnePlus 6T (fajita)                                                                       |
 | 内核       | 4.19.325（非 GKI）                                                                                                   |
 | 内核基线     | [EdwinMoq/android_kernel_oneplus_sdm845](https://github.com/EdwinMoq/android_kernel_oneplus_sdm845) @ `fd77fc2e3` |
-| ReSukiSU | 固定在 `57b2db60`（v4.2.0-rc3 系列，内核驱动版本 35285），以 git 子模块引入，路径 `ReSukiSU/`                                           |
+| ReSukiSU | 固定在 `ed3c983`（v4.2.0-rc3 系列，内核驱动版本 35306），以 git 子模块引入，路径 `ReSukiSU/`                                           |
 | SUSFS    | v2.4.0，内核侧来自 susfs4ksu 的 `gki-android12-5.10` 分支 `784ac9e`，手动回移植到 4.19（v2.3.0 基线为 `eb95da0`）                    |
 | Hook 方式  | SUSFS Inline Hook（`CONFIG_KSU_SUSFS`）                                                                             |
 
@@ -51,7 +51,7 @@ v2.3.0 的回移植参考了 [fabiannabil1/susfs-4.19-nongki](https://github.com
 - 完整编译并链接通过，生成 `Image.gz-dtb`。
 - 可以开机，`getenforce` 为 Enforcing。
 - 管理器授权后 `id` 为 uid=0，上下文 `u:r:ksu:s0`。
-- dmesg 中驱动版本 35285，`v4.2.0-rc3-57b2db60`。
+- 驱动版本 35306，`v4.2.0-rc3-ed3c983`；已在 DerpFest（Android 17）上刷入验证，内部存储挂载正常。
 - `ksu_susfs show version` 返回 `v2.4.0`；`show enabled_features` 返回 SUS_PATH、SUS_MOUNT、SUS_KSTAT、SPOOF_UNAME、HIDE_KSU_SUSFS_SYMBOLS、SPOOF_CMDLINE_OR_BOOTCONFIG、OPEN_REDIRECT、SUS_MAP、PRIORITY_UID_FILTER。
 - 没有 ksu / su 域被 SELinux 拒绝的记录。
 
@@ -122,7 +122,7 @@ CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER=y
    fastboot boot boot_new.img
    ```
 
-4. 安装与内核同期的 ReSukiSU 管理器（内核驱动版本为 35285，管理器版本要匹配，不要随意升级）。
+4. 安装与内核同期的 ReSukiSU 管理器（内核驱动版本为 35306，管理器版本要匹配，不要随意升级）。
 
 ## 使用提示
 
