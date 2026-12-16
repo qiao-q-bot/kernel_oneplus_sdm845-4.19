@@ -25,10 +25,9 @@
 
 本分支的 `ReSukiSU/` 为子模块（见 `.gitmodules`），固定在 `ee6f4c6`（35308），`drivers/kernelsu` 为指向 `../ReSukiSU/kernel` 的符号链接。
 
-> 注：本次推送经 GitHub MCP 快照通道完成，该通道不支持子模块 gitlink 与符号链接，因此这两项需手动补齐：
+> 注：`drivers/kernelsu` 符号链接已在本分支中；子模块 gitlink 因推送通道限制未写入，需手动补齐：
 >
 > ```bash
 > git submodule add https://github.com/ReSukiSU/ReSukiSU.git ReSukiSU
 > cd ReSukiSU && git checkout ee6f4c6 && cd ..
-> ln -s ../ReSukiSU/kernel drivers/kernelsu
 > ```
