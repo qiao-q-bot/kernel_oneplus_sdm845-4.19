@@ -23,11 +23,10 @@
 
 ## ReSukiSU 子模块说明
 
-本分支的 `ReSukiSU/` 为子模块（见 `.gitmodules`），固定在 `ee6f4c6`（35308），`drivers/kernelsu` 为指向 `../ReSukiSU/kernel` 的符号链接。
+本分支的 `ReSukiSU/` 为子模块（见 `.gitmodules`），固定在 `ee6f4c6`（35308），`drivers/kernelsu` 为指向 `../ReSukiSU/kernel` 的符号链接。子模块已就绪，clone 后执行：
 
-> 注：`drivers/kernelsu` 符号链接已在本分支中；子模块 gitlink 因推送通道限制未写入，需手动补齐：
->
-> ```bash
-> git submodule add https://github.com/ReSukiSU/ReSukiSU.git ReSukiSU
-> cd ReSukiSU && git checkout ee6f4c6 && cd ..
-> ```
+```bash
+git submodule update --init
+```
+
+即可拉取 ReSukiSU @ `ee6f4c6`（35308）。
