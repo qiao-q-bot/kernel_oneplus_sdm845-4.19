@@ -4,7 +4,7 @@
 ### AnyKernel setup
 # global properties
 properties() { '
-kernel.string=OnePlus 6/6T 4.19 SUSFS v2.4.0 + ReSukiSU (ed3c983, 35306)
+kernel.string=OnePlus 6/6T 4.19 SUSFS v2.4.0 + ReSukiSU v1.0.0 (5a0e8dd6, 35341)
 do.devicecheck=1
 do.modules=0
 do.systemless=0
